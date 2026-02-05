@@ -1,0 +1,199 @@
+# ═══════════════════════════════════════════════════════════════
+# PHASE 1: Parallel Deep Research (3 independent reports)
+# ═══════════════════════════════════════════════════════════════
+
+openai_research:
+  description: >
+    Conduct deep research on: {topic}
+
+    Your research should include:
+    1. Executive overview of the topic
+    2. Historical context and background
+    3. Current state and key developments
+    4. Major players and stakeholders
+    5. Technical details (if applicable)
+    6. Market/industry analysis (if applicable)
+    7. Challenges and limitations
+    8. Future trends and predictions
+    9. Sources and citations
+
+    Be thorough, cite sources, and provide evidence for claims.
+  expected_output: >
+    A comprehensive research report (2000+ words) with:
+    - Clear section headers
+    - Detailed analysis in each section
+    - Cited sources where possible
+    - Data and statistics
+    - Balanced perspective
+  agent: openai_researcher
+  async_execution: true
+  output_file: output/report_openai.md
+
+anthropic_research:
+  description: >
+    Conduct deep research on: {topic}
+
+    Your research should include:
+    1. Executive overview of the topic
+    2. Historical context and background
+    3. Current state and key developments
+    4. Major players and stakeholders
+    5. Technical details (if applicable)
+    6. Market/industry analysis (if applicable)
+    7. Challenges and limitations
+    8. Future trends and predictions
+    9. Sources and citations
+
+    Be thorough, cite sources, and provide evidence for claims.
+  expected_output: >
+    A comprehensive research report (2000+ words) with:
+    - Clear section headers
+    - Detailed analysis in each section
+    - Cited sources where possible
+    - Data and statistics
+    - Balanced perspective
+  agent: anthropic_researcher
+  async_execution: true
+  output_file: output/report_anthropic.md
+
+gemini_research:
+  description: >
+    Conduct deep research on: {topic}
+
+    Your research should include:
+    1. Executive overview of the topic
+    2. Historical context and background
+    3. Current state and key developments
+    4. Major players and stakeholders
+    5. Technical details (if applicable)
+    6. Market/industry analysis (if applicable)
+    7. Challenges and limitations
+    8. Future trends and predictions
+    9. Sources and citations
+
+    Be thorough, cite sources, and provide evidence for claims.
+  expected_output: >
+    A comprehensive research report (2000+ words) with:
+    - Clear section headers
+    - Detailed analysis in each section
+    - Cited sources where possible
+    - Data and statistics
+    - Balanced perspective
+  agent: gemini_researcher
+  async_execution: true
+  output_file: output/report_gemini.md
+
+# ═══════════════════════════════════════════════════════════════
+# PHASE 2: Circular Peer Review
+# OpenAI reviews Anthropic -> Anthropic reviews Gemini -> Gemini reviews OpenAI
+# ═══════════════════════════════════════════════════════════════
+
+openai_reviews_anthropic:
+  description: >
+    Review the Anthropic research report on {topic}.
+
+    Your review tasks:
+    1. Identify factual errors or unsupported claims
+    2. Find gaps in coverage or missing perspectives
+    3. Check logical consistency and argument strength
+    4. Verify source quality and citations
+    5. Suggest specific improvements
+
+    Then, REWRITE the report incorporating your improvements.
+    Keep the original structure but enhance content quality.
+  expected_output: >
+    An improved version of the Anthropic report that:
+    - Fixes any identified errors
+    - Fills gaps in coverage
+    - Strengthens weak arguments
+    - Adds missing context
+    - Maintains original voice while improving quality
+  agent: openai_reviewer
+  context:
+    - anthropic_research
+  output_file: output/report_anthropic_revised.md
+
+anthropic_reviews_gemini:
+  description: >
+    Review the Gemini research report on {topic}.
+
+    Your review tasks:
+    1. Identify factual errors or unsupported claims
+    2. Find gaps in coverage or missing perspectives
+    3. Check logical consistency and argument strength
+    4. Verify source quality and citations
+    5. Suggest specific improvements
+
+    Then, REWRITE the report incorporating your improvements.
+    Keep the original structure but enhance content quality.
+  expected_output: >
+    An improved version of the Gemini report that:
+    - Fixes any identified errors
+    - Fills gaps in coverage
+    - Strengthens weak arguments
+    - Adds missing context
+    - Maintains original voice while improving quality
+  agent: anthropic_reviewer
+  context:
+    - gemini_research
+  output_file: output/report_gemini_revised.md
+
+gemini_reviews_openai:
+  description: >
+    Review the OpenAI research report on {topic}.
+
+    Your review tasks:
+    1. Identify factual errors or unsupported claims
+    2. Find gaps in coverage or missing perspectives
+    3. Check logical consistency and argument strength
+    4. Verify source quality and citations
+    5. Suggest specific improvements
+
+    Then, REWRITE the report incorporating your improvements.
+    Keep the original structure but enhance content quality.
+  expected_output: >
+    An improved version of the OpenAI report that:
+    - Fixes any identified errors
+    - Fills gaps in coverage
+    - Strengthens weak arguments
+    - Adds missing context
+    - Maintains original voice while improving quality
+  agent: gemini_reviewer
+  context:
+    - openai_research
+  output_file: output/report_openai_revised.md
+
+# ═══════════════════════════════════════════════════════════════
+# PHASE 3: Final Synthesis
+# ═══════════════════════════════════════════════════════════════
+
+synthesize_reports:
+  description: >
+    Create a comprehensive final report on {topic} by synthesizing
+    the three revised research reports.
+
+    Your synthesis should:
+    1. Extract the strongest insights from each report
+    2. Identify unique contributions from each perspective
+    3. Resolve any contradictions between reports
+    4. Create a unified narrative structure
+    5. Ensure comprehensive coverage without redundancy
+    6. Maintain academic rigor with proper citations
+
+    The final report should represent the best collective knowledge
+    from all three research perspectives.
+  expected_output: >
+    A comprehensive final report (3000+ words) with:
+    - Executive Summary
+    - Introduction with scope and methodology
+    - Main findings organized thematically
+    - Analysis section synthesizing perspectives
+    - Conclusions and recommendations
+    - Consolidated sources/references
+    - Acknowledgment of different perspectives where relevant
+  agent: final_synthesizer
+  context:
+    - openai_reviews_anthropic
+    - anthropic_reviews_gemini
+    - gemini_reviews_openai
+  output_file: output/final_comprehensive_report.md
